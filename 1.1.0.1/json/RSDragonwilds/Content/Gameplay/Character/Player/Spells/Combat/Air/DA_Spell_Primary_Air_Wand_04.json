@@ -1,0 +1,753 @@
+[
+  {
+    "Type": "AbilityModule_Activate",
+    "Name": "SpellModule_Cast_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Activate'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "Cast",
+      "Triggers": {
+        "PlayMontageRef": {
+          "ModuleName": "PlayMontage"
+        },
+        "AnimNotifyClass": {
+          "ObjectName": "BlueprintGeneratedClass'AnimNotify_AttackDamagePoint_C'",
+          "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/AnimNotifies/AnimNotify_AttackDamagePoint.1"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Chaining",
+    "Name": "SpellModule_Chaining_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Chaining'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ChainedAbility": {
+        "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_01'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_01.21"
+      },
+      "ModuleName": "Chaining",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Collision",
+    "Name": "SpellModule_Collision_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Collision'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "CollisionType": "EAbilityCollisionType::Channel",
+      "Profile": {
+        "Name": "Spell"
+      },
+      "Channel": "ECollisionChannel::ECC_GameTraceChannel7",
+      "TargetedProfile": {
+        "Name": "SpellTargeting"
+      },
+      "bCollideOnTick": true,
+      "OptionalSpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "OptionalShapeModule": {
+        "ModuleName": "Shape"
+      },
+      "OptionalTargetingModule": {
+        "ModuleName": "Targeting"
+      },
+      "OptionalMovementModule": {
+        "ModuleName": "Movement"
+      },
+      "OptionalExpireAfterDistanceModule": {
+        "ModuleName": "ExpireAfterDistance"
+      },
+      "ModuleName": "Collision",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_CostItems",
+    "Name": "SpellModule_CostItems_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_CostItems'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ItemsCostInfo": [
+        {
+          "ItemData": {
+            "ObjectName": "MagicAmmoData'ITEM_Rune_Air'",
+            "ObjectPath": "RSDragonwilds/Content/Gameplay/Items/Resources/Magic/ITEM_Rune_Air.0"
+          },
+          "Count": 1
+        }
+      ],
+      "ItemCostMultiplierAttribute": {
+        "ObjectName": "Class'MagicAttackRuneCostMultiplierAttribute'",
+        "ObjectPath": "/Script/Dominion"
+      },
+      "ModuleName": "CostItems",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_CostStamina",
+    "Name": "SpellModule_CostStamina_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_CostStamina'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Amount": 5.0,
+      "NoStaminaCostChanceAttribute": {
+        "ObjectName": "Class'MagicAttackNoStaminaCostChanceModifierAttribute'",
+        "ObjectPath": "/Script/Dominion"
+      },
+      "ModuleName": "CostStamina",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_DestroyActor",
+    "Name": "SpellModule_DestroyActor_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_DestroyActor'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "ModuleName": "DestroyActor",
+      "Triggers": {
+        "CollisionRef": {
+          "ModuleName": "Collision"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_DestroyActor",
+    "Name": "SpellModule_DestroyActor_1",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_DestroyActor'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "ModuleName": "DestroyActor_1",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::StartedEnding"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_ExpireAfterDistance",
+    "Name": "SpellModule_ExpireAfterDistance_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_ExpireAfterDistance'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Distance": 3000.0,
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "ModuleName": "ExpireAfterDistance",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_ExpireAfterDuration",
+    "Name": "SpellModule_ExpireAfterDuration_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_ExpireAfterDuration'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Duration": 6.5,
+      "ModuleName": "ExpireAfterDuration",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_GameplayEffect",
+    "Name": "SpellModule_GameplayEffect_1",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_GameplayEffect'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "GameplayEffect": {
+        "ObjectName": "BlueprintGeneratedClass'GE_AddMagicBuildup_Air_C'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/GameplayEffects/MagicHitCounting/GE_AddMagicBuildup_Air.0"
+      },
+      "GameplayEffectAbilityTarget": "EGameplayEffectAbilityTarget::CollisionTarget",
+      "ModuleName": "GameplayEffect",
+      "Triggers": {
+        "CollisionRef": {
+          "ModuleName": "Collision"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Homing",
+    "Name": "SpellModule_Homing_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Homing'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "AccelerationMagnitude": 50000.0,
+      "StopHomingDistance": 200.0,
+      "TargetingModule": {
+        "ModuleName": "Targeting"
+      },
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "ModuleName": "Homing",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Movement",
+    "Name": "SpellModule_Movement_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Movement'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Speed": 6000.0,
+      "PitchRelativeSpace": "ERelativeSpace::TracedPlayerCameraForward",
+      "PitchOffsetCurve": {
+        "EditorCurveData": {
+          "Keys": [
+            {
+              "InterpMode": "RCIM_Linear",
+              "TangentMode": "RCTM_Auto",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 0.0,
+              "Value": 0.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            },
+            {
+              "InterpMode": "RCIM_Linear",
+              "TangentMode": "RCTM_Auto",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 500.0,
+              "Value": 0.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            },
+            {
+              "InterpMode": "RCIM_Linear",
+              "TangentMode": "RCTM_Auto",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 1500.0,
+              "Value": 8.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            }
+          ]
+        }
+      },
+      "YawOffsetCurve": {
+        "EditorCurveData": {
+          "Keys": [
+            {
+              "InterpMode": "RCIM_Linear",
+              "TangentMode": "RCTM_Auto",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 0.0,
+              "Value": 0.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            },
+            {
+              "InterpMode": "RCIM_Linear",
+              "TangentMode": "RCTM_Auto",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 500.0,
+              "Value": 0.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            },
+            {
+              "InterpMode": "RCIM_Linear",
+              "TangentMode": "RCTM_Auto",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 1500.0,
+              "Value": -15.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            }
+          ]
+        }
+      },
+      "CameraTraceDistance": 4000.0,
+      "TraceProfile": {
+        "Name": "Spell"
+      },
+      "OptionalTargetingModule": {
+        "ModuleName": "Targeting"
+      },
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "OptionalTransformModule": {
+        "ModuleName": "Transform"
+      },
+      "ModuleName": "Movement",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_PlayMontage",
+    "Name": "SpellModule_PlayMontage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_PlayMontage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Montage": {
+        "ObjectName": "AnimMontage'AM_PlayerM_Attack_Wand_Combo_04_Air'",
+        "ObjectPath": "RSDragonwilds/Content/Art/Animation/PlayerM/Wand/Air/AM_PlayerM_Attack_Wand_Combo_04_Air.0"
+      },
+      "AbilityAnimPlayRateAttribute": {
+        "ObjectName": "Class'MagicAttackSpeedModifierAttribute'",
+        "ObjectPath": "/Script/Dominion"
+      },
+      "MontagePreset": 51,
+      "bShouldBlockMovement": false,
+      "MaxMovementSpeedDuringMontage": 300.0,
+      "bShouldRotateToCameraForward": false,
+      "bShouldEnableStrafing": true,
+      "ModuleName": "PlayMontage",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Shape",
+    "Name": "SpellModule_Shape_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Shape'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Shape": {
+        "ObjectName": "DominionShape_Sphere'DA_Spell_Primary_Air_Wand_04:SpellModule_Shape_0.DominionShape_Sphere_0'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.20"
+      },
+      "ModuleName": "Shape",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_SpawnActor",
+    "Name": "SpellModule_SpawnActor_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_SpawnActor'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ActorClass": {
+        "ObjectName": "BlueprintGeneratedClass'BP_Spell_Wand_Primary_Air_01_Projectile_C'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/BP_Spell_Wand_Primary_Air_01_Projectile.0"
+      },
+      "SpawnMethod": "ESpawnActorCollisionHandlingMethod::AlwaysSpawn",
+      "OptionalTransformModule": {
+        "ModuleName": "Transform"
+      },
+      "ModuleName": "SpawnActor",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_SpawnVFX",
+    "Name": "SpellModule_SpawnVFX_1",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_SpawnVFX'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModularAbilityVFXActorClass": {
+        "ObjectName": "BlueprintGeneratedClass'BP_Spell_Wand_Air_trail_C'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/BP_Spell_Wand_Air_trail.0"
+      },
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "ModuleName": "SpawnVFX_1",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_SpawnVFX",
+    "Name": "SpellModule_SpawnVFX_2",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_SpawnVFX'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModularAbilityVFXActorClass": {
+        "ObjectName": "BlueprintGeneratedClass'BP_Spell_Wand_Air_Impact_AoE_C'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/BP_Spell_Wand_Air_Impact_AoE.0"
+      },
+      "SpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "bShouldBlockExpiration": true,
+      "ModuleName": "Air1AOE_VFX",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::StartedEnding",
+        "CollisionRef": {
+          "ModuleName": "Collision"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Targeting",
+    "Name": "SpellModule_Targeting_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Targeting'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Duration": 0.6,
+      "TimeToRemoveTarget": 0.1,
+      "bUseExpireDistance": true,
+      "TargetingPreset": {
+        "ObjectName": "AbilityTargetingPreset'DA_TargetingPreset_Common'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/DA_TargetingPreset_Common.0"
+      },
+      "TargetingTraceData": {
+        "bRadiusInScreenSpace": true,
+        "PrimaryTargetingObjectTypes": [
+          "ObjectTypeQuery3",
+          "ObjectTypeQuery8"
+        ],
+        "bUseSecondaryTargeting": true,
+        "SecondaryTargetingObjectTypes": [
+          "ObjectTypeQuery3",
+          "ObjectTypeQuery8",
+          "ObjectTypeQuery1",
+          "ObjectTypeQuery2"
+        ],
+        "LineOfSightObjectTypes": [
+          "ObjectTypeQuery1",
+          "ObjectTypeQuery2",
+          "ObjectTypeQuery11",
+          "ObjectTypeQuery13",
+          "ObjectTypeQuery8",
+          "ObjectTypeQuery3",
+          "ObjectTypeQuery9"
+        ],
+        "LineOfSightTraceRadius": 10.0
+      },
+      "ModuleName": "Targeting",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Transform",
+    "Name": "SpellModule_Transform_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_Transform'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "PositionOffset": {
+        "X": 46.0,
+        "Y": 0.0,
+        "Z": 95.0
+      },
+      "TraceProfile": {
+        "Name": "NoCollision"
+      },
+      "ModuleName": "Transform",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_WandDamage",
+    "Name": "SpellModule_WandDamage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_Spell_Primary_Air_Wand_04'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.21"
+    },
+    "Class": "UScriptClass'AbilityModule_WandDamage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Tag": {
+        "TagName": "Status.WandHit.Air"
+      },
+      "ConsecutiveHitsToActivate": 5,
+      "ExtraForce": 1000.0,
+      "DamageAmount": 8.0,
+      "DamageTypes": [
+        "DamageType.Magical.Air"
+      ],
+      "bDamageSingleTarget": true,
+      "CollisionModule": {
+        "ModuleName": "Collision"
+      },
+      "ModuleName": "WandDamage",
+      "Triggers": {
+        "CollisionRef": {
+          "ModuleName": "Collision"
+        }
+      }
+    }
+  },
+  {
+    "Type": "DominionShape_Sphere",
+    "Name": "DominionShape_Sphere_0",
+    "Outer": {
+      "ObjectName": "AbilityModule_Shape'DA_Spell_Primary_Air_Wand_04:SpellModule_Shape_0'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.13"
+    },
+    "Class": "UScriptClass'DominionShape_Sphere'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Radius": 30.0
+    }
+  },
+  {
+    "Type": "ModularAbilityData",
+    "Name": "DA_Spell_Primary_Air_Wand_04",
+    "Class": "UScriptClass'ModularAbilityData'",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "AbilityTag": {
+        "TagName": "Player.Ability.Spell"
+      },
+      "Modules": {
+        "Modules": [
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_PlayMontage'DA_Spell_Primary_Air_Wand_04:SpellModule_PlayMontage_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.12"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_SpawnActor'DA_Spell_Primary_Air_Wand_04:SpellModule_SpawnActor_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.14"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Activate'DA_Spell_Primary_Air_Wand_04:SpellModule_Cast_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.0"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_ExpireAfterDistance'DA_Spell_Primary_Air_Wand_04:SpellModule_ExpireAfterDistance_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.7"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_CostStamina'DA_Spell_Primary_Air_Wand_04:SpellModule_CostStamina_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.4"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_CostItems'DA_Spell_Primary_Air_Wand_04:SpellModule_CostItems_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.3"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Chaining'DA_Spell_Primary_Air_Wand_04:SpellModule_Chaining_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.1"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Transform'DA_Spell_Primary_Air_Wand_04:SpellModule_Transform_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.18"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Movement'DA_Spell_Primary_Air_Wand_04:SpellModule_Movement_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.11"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Collision'DA_Spell_Primary_Air_Wand_04:SpellModule_Collision_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.2"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_DestroyActor'DA_Spell_Primary_Air_Wand_04:SpellModule_DestroyActor_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.5"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_WandDamage'DA_Spell_Primary_Air_Wand_04:SpellModule_WandDamage_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.19"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Shape'DA_Spell_Primary_Air_Wand_04:SpellModule_Shape_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.13"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Targeting'DA_Spell_Primary_Air_Wand_04:SpellModule_Targeting_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.17"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Homing'DA_Spell_Primary_Air_Wand_04:SpellModule_Homing_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.10"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_SpawnVFX'DA_Spell_Primary_Air_Wand_04:SpellModule_SpawnVFX_1'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.15"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_ExpireAfterDuration'DA_Spell_Primary_Air_Wand_04:SpellModule_ExpireAfterDuration_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.8"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_GameplayEffect'DA_Spell_Primary_Air_Wand_04:SpellModule_GameplayEffect_1'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.9"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_SpawnVFX'DA_Spell_Primary_Air_Wand_04:SpellModule_SpawnVFX_2'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.16"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_DestroyActor'DA_Spell_Primary_Air_Wand_04:SpellModule_DestroyActor_1'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Combat/Air/DA_Spell_Primary_Air_Wand_04.6"
+            }
+          }
+        ]
+      },
+      "PersistenceID": "DnMwjkNajIK7EuCOaqvCYg",
+      "InternalName": "air_combo_wand_04"
+    }
+  }
+]

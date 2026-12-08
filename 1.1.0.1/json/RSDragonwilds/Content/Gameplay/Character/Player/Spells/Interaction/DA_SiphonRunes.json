@@ -1,0 +1,100 @@
+[
+  {
+    "Type": "AbilityModule_Activate",
+    "Name": "SpellModule_Cast_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_SiphonRunes'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_SiphonRunes.3"
+    },
+    "Class": "UScriptClass'AbilityModule_Activate'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "Cast",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_PlayMontage",
+    "Name": "SpellModule_PlayMontage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_SiphonRunes'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_SiphonRunes.3"
+    },
+    "Class": "UScriptClass'AbilityModule_PlayMontage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Montage": {
+        "ObjectName": "AnimMontage'AM_PlayerM_Sorcery_Spellcast_AnimaRuneSiphoning'",
+        "ObjectPath": "RSDragonwilds/Content/Art/Animation/PlayerM/SpellCastMode/AM_PlayerM_Sorcery_Spellcast_AnimaRuneSiphoning.0"
+      },
+      "bShouldRotateToCameraForward": false,
+      "bShouldRotateToTarget": true,
+      "bAllowTriggeringNotifiesMultipleTimes": true,
+      "AnimationEquipmentRequirements": "EAbilityAnimationEquipmentRequirements::HideAll",
+      "ModuleName": "PlayMontage",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_SiphonRunes",
+    "Name": "SpellModule_SiphonRunes_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_SiphonRunes'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_SiphonRunes.3"
+    },
+    "Class": "UScriptClass'AbilityModule_SiphonRunes'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "BaseSiphoningIntervalInSeconds": 0.6,
+      "SpeedMultiplier": 0.9,
+      "ModuleName": "SiphonRunes",
+      "Triggers": {
+        "PlayMontageRef": {
+          "ModuleName": "PlayMontage"
+        },
+        "AnimNotifyClass": {
+          "ObjectName": "BlueprintGeneratedClass'AnimNotify_AttackDamagePoint_C'",
+          "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/AnimNotifies/AnimNotify_AttackDamagePoint.1"
+        }
+      }
+    }
+  },
+  {
+    "Type": "ModularAbilityData",
+    "Name": "DA_SiphonRunes",
+    "Class": "UScriptClass'ModularAbilityData'",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Modules": {
+        "Modules": [
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_PlayMontage'DA_SiphonRunes:SpellModule_PlayMontage_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_SiphonRunes.1"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Activate'DA_SiphonRunes:SpellModule_Cast_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_SiphonRunes.0"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_SiphonRunes'DA_SiphonRunes:SpellModule_SiphonRunes_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_SiphonRunes.2"
+            }
+          }
+        ]
+      },
+      "bKeepPlayerActionActiveAfterActivation": true,
+      "bAllowActivationWhileInteracting": true,
+      "PersistenceID": "XbLZDUaQ2Q3Z-oKlsq4RVw",
+      "InternalName": "spell_RetrieveAnima"
+    }
+  }
+]

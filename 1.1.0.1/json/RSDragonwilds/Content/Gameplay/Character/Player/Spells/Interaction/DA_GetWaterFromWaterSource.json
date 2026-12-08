@@ -1,0 +1,91 @@
+[
+  {
+    "Type": "AbilityModule_Activate",
+    "Name": "SpellModule_Cast_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_GetWaterFromWaterSource'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_GetWaterFromWaterSource.3"
+    },
+    "Class": "UScriptClass'AbilityModule_Activate'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "Cast",
+      "Triggers": {
+        "AnimNotifyClass": {
+          "ObjectName": "BlueprintGeneratedClass'AnimNotify_AttackDamagePoint_C'",
+          "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/AnimNotifies/AnimNotify_AttackDamagePoint.1"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_ExpireAfterDuration",
+    "Name": "SpellModule_ExpireAfterDuration_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_GetWaterFromWaterSource'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_GetWaterFromWaterSource.3"
+    },
+    "Class": "UScriptClass'AbilityModule_ExpireAfterDuration'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "ExpireAfterDuration",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_PlayMontage",
+    "Name": "SpellModule_PlayMontage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_GetWaterFromWaterSource'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_GetWaterFromWaterSource.3"
+    },
+    "Class": "UScriptClass'AbilityModule_PlayMontage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Montage": {
+        "ObjectName": "AnimMontage'AM_PlayerM_Farming_Wateringcan_Fill'",
+        "ObjectPath": "RSDragonwilds/Content/Art/Animation/PlayerM/Farming/AM_PlayerM_Farming_Wateringcan_Fill.0"
+      },
+      "ModuleName": "PlayMontage",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "ModularAbilityData",
+    "Name": "DA_GetWaterFromWaterSource",
+    "Class": "UScriptClass'ModularAbilityData'",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Modules": {
+        "Modules": [
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_PlayMontage'DA_GetWaterFromWaterSource:SpellModule_PlayMontage_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_GetWaterFromWaterSource.2"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Activate'DA_GetWaterFromWaterSource:SpellModule_Cast_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_GetWaterFromWaterSource.0"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_ExpireAfterDuration'DA_GetWaterFromWaterSource:SpellModule_ExpireAfterDuration_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Interaction/DA_GetWaterFromWaterSource.1"
+            }
+          }
+        ]
+      },
+      "bAllowActivationWhileInteracting": true,
+      "PersistenceID": "FVQYBUF_XKesgUiJkT5lpQ",
+      "InternalName": "spell_GetWaterFromWaterSource"
+    }
+  }
+]

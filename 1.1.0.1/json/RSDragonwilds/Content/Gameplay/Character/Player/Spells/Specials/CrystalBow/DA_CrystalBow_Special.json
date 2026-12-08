@@ -1,0 +1,315 @@
+[
+  {
+    "Type": "AbilityModule_Activate",
+    "Name": "SpellModule_Cast_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_Activate'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "Cast",
+      "Triggers": {
+        "PlayMontageRef": {
+          "ModuleName": "PlayMontage"
+        },
+        "AnimNotifyClass": {
+          "ObjectName": "BlueprintGeneratedClass'AnimNotify_AttackDamagePoint_C'",
+          "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/AnimNotifies/AnimNotify_AttackDamagePoint.1"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Collision",
+    "Name": "SpellModule_Collision_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_Collision'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Profile": {
+        "Name": "Spell"
+      },
+      "TargetedProfile": {
+        "Name": "SpellTargeting"
+      },
+      "bCollideOnTick": true,
+      "OptionalSpawnActorModule": {
+        "ModuleName": "SpawnActor"
+      },
+      "OptionalShapeModule": {
+        "ModuleName": "Shape"
+      },
+      "ModuleName": "Collision",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_CostSpecialCharge",
+    "Name": "SpellModule_CostSpecialCharge_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_CostSpecialCharge'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Amount": 50.0,
+      "ModuleName": "CostSpecialCharge",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Damage",
+    "Name": "SpellModule_Damage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_Damage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "DamageAmount": 25.0,
+      "DamageClass": "EDamageClass::Ranged",
+      "Force": 150.0,
+      "CollisionModule": {
+        "ModuleName": "Collision"
+      },
+      "ModuleName": "Damage",
+      "Triggers": {
+        "CollisionRef": {
+          "ModuleName": "Collision"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_ExpireAfterDuration",
+    "Name": "SpellModule_ExpireAfterDuration_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_ExpireAfterDuration'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Duration": 3.0,
+      "ModuleName": "ExpireAfterDuration",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_GameplayEffect",
+    "Name": "SpellModule_GameplayEffect_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_GameplayEffect'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "GameplayEffect": {
+        "ObjectName": "BlueprintGeneratedClass'GE_CrystalBow_Target_C'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/GE_CrystalBow_Target.0"
+      },
+      "GameplayEffectAbilityTarget": "EGameplayEffectAbilityTarget::CollisionTarget",
+      "ModuleName": "GameplayEffect",
+      "Triggers": {
+        "CollisionRef": {
+          "ModuleName": "Collision"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_PlayMontage",
+    "Name": "SpellModule_PlayMontage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_PlayMontage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Montage": {
+        "ObjectName": "AnimMontage'AM_PlayerM_Attack_CrystalBow_Secondary'",
+        "ObjectPath": "RSDragonwilds/Content/Art/Animation/PlayerM/CrystalBow/AM_PlayerM_Attack_CrystalBow_Secondary.0"
+      },
+      "ModuleName": "PlayMontage",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Shape",
+    "Name": "SpellModule_Shape_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_Shape'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Shape": {
+        "ObjectName": "DominionShape_Wedge'DA_CrystalBow_Special:SpellModule_Shape_0.DominionShape_Wedge_0'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.10"
+      },
+      "ModuleName": "Shape",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_SpawnActor",
+    "Name": "SpellModule_SpawnActor_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_SpawnActor'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ActorClass": {
+        "ObjectName": "BlueprintGeneratedClass'BP_CrystalBow_VFX_C'",
+        "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/BP_CrystalBow_VFX.0"
+      },
+      "SpawnMethod": "ESpawnActorCollisionHandlingMethod::AlwaysSpawn",
+      "OptionalTransformModule": {
+        "ModuleName": "Transform"
+      },
+      "ModuleName": "SpawnActor",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_Transform",
+    "Name": "SpellModule_Transform_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_CrystalBow_Special'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.11"
+    },
+    "Class": "UScriptClass'AbilityModule_Transform'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "PositionOffset": {
+        "X": 100.0,
+        "Y": 0.0,
+        "Z": 65.0
+      },
+      "TraceProfile": {
+        "Name": "Spell"
+      },
+      "ModuleName": "Transform",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "DominionShape_Wedge",
+    "Name": "DominionShape_Wedge_0",
+    "Outer": {
+      "ObjectName": "AbilityModule_Shape'DA_CrystalBow_Special:SpellModule_Shape_0'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.7"
+    },
+    "Class": "UScriptClass'DominionShape_Wedge'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ZHeight": 200.0,
+      "Depth": 875.0
+    }
+  },
+  {
+    "Type": "ModularAbilityData",
+    "Name": "DA_CrystalBow_Special",
+    "Class": "UScriptClass'ModularAbilityData'",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Modules": {
+        "Modules": [
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_PlayMontage'DA_CrystalBow_Special:SpellModule_PlayMontage_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.6"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Activate'DA_CrystalBow_Special:SpellModule_Cast_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.0"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Transform'DA_CrystalBow_Special:SpellModule_Transform_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.9"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_ExpireAfterDuration'DA_CrystalBow_Special:SpellModule_ExpireAfterDuration_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.4"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Collision'DA_CrystalBow_Special:SpellModule_Collision_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.1"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Shape'DA_CrystalBow_Special:SpellModule_Shape_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.7"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Damage'DA_CrystalBow_Special:SpellModule_Damage_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.3"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_SpawnActor'DA_CrystalBow_Special:SpellModule_SpawnActor_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.8"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_GameplayEffect'DA_CrystalBow_Special:SpellModule_GameplayEffect_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.5"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_CostSpecialCharge'DA_CrystalBow_Special:SpellModule_CostSpecialCharge_0'",
+              "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/Spells/Specials/CrystalBow/DA_CrystalBow_Special.2"
+            }
+          }
+        ]
+      },
+      "PersistenceID": "OJCh50N4Nd3rzGq2TBKMzQ",
+      "InternalName": "special_crystalbow"
+    }
+  }
+]
