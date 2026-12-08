@@ -1,0 +1,77 @@
+[
+  {
+    "Type": "AbilityModule_OfferingRitual",
+    "Name": "SpellModule_OfferingRitual_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_PrayerAltar_OfferingRitual'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_OfferingRitual.2"
+    },
+    "Class": "UScriptClass'AbilityModule_OfferingRitual'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "BaseOfferingIntervalInSeconds": 1.5,
+      "ModuleName": "OfferingRitual",
+      "Triggers": {
+        "PlayMontageRef": {
+          "ModuleName": "PlayMontage"
+        },
+        "AnimNotifyClass": {
+          "ObjectName": "BlueprintGeneratedClass'AnimNotify_AttackDamagePoint_C'",
+          "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/AnimNotifies/AnimNotify_AttackDamagePoint.1"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_PlayMontage",
+    "Name": "SpellModule_PlayMontage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_PrayerAltar_OfferingRitual'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_OfferingRitual.2"
+    },
+    "Class": "UScriptClass'AbilityModule_PlayMontage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Montage": {
+        "ObjectName": "AnimMontage'AM_Player_M_Prayer_Loop_Offer_Bones_Montage'",
+        "ObjectPath": "/Prayer/Art/Animation/AM_Player_M_Prayer_Loop_Offer_Bones_Montage"
+      },
+      "bShouldRotateToCameraForward": false,
+      "bShouldRotateToTarget": true,
+      "bAllowTriggeringNotifiesMultipleTimes": true,
+      "AnimationEquipmentRequirements": "EAbilityAnimationEquipmentRequirements::HideAll",
+      "ModuleName": "PlayMontage",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "ModularAbilityData",
+    "Name": "DA_PrayerAltar_OfferingRitual",
+    "Class": "UScriptClass'ModularAbilityData'",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Modules": {
+        "Modules": [
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_PlayMontage'DA_PrayerAltar_OfferingRitual:SpellModule_PlayMontage_0'",
+              "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_OfferingRitual.1"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_OfferingRitual'DA_PrayerAltar_OfferingRitual:SpellModule_OfferingRitual_0'",
+              "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_OfferingRitual.0"
+            }
+          }
+        ]
+      },
+      "bKeepPlayerActionActiveAfterActivation": true,
+      "bAllowActivationWhileInteracting": true,
+      "PersistenceID": "ktRPv0-8rSO4NdahZcpl_w",
+      "InternalName": "interaction_prayeraltar_offeringritual"
+    }
+  }
+]

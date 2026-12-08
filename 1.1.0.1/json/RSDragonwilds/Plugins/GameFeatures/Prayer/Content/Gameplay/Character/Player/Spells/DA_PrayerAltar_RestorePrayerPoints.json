@@ -1,0 +1,116 @@
+[
+  {
+    "Type": "AbilityModule_Activate",
+    "Name": "SpellModule_Cast_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_PrayerAltar_RestorePrayerPoints'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.4"
+    },
+    "Class": "UScriptClass'AbilityModule_Activate'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "Activate",
+      "Triggers": {
+        "PlayMontageRef": {
+          "ModuleName": "PlayMontage"
+        },
+        "AnimNotifyClass": {
+          "ObjectName": "BlueprintGeneratedClass'AnimNotify_AttackDamagePoint_C'",
+          "ObjectPath": "RSDragonwilds/Content/Gameplay/Character/Player/AnimNotifies/AnimNotify_AttackDamagePoint.1"
+        }
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_ExpireAfterDuration",
+    "Name": "SpellModule_ExpireAfterDuration_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_PrayerAltar_RestorePrayerPoints'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.4"
+    },
+    "Class": "UScriptClass'AbilityModule_ExpireAfterDuration'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Duration": 3.0,
+      "ModuleName": "ExpireAfterDuration"
+    }
+  },
+  {
+    "Type": "AbilityModule_PlayMontage",
+    "Name": "SpellModule_PlayMontage_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_PrayerAltar_RestorePrayerPoints'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.4"
+    },
+    "Class": "UScriptClass'AbilityModule_PlayMontage'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Montage": {
+        "ObjectName": "AnimMontage'AM_PlayerM_Prayer_Restore'",
+        "ObjectPath": "/Prayer/Art/Animation/AM_PlayerM_Prayer_Restore"
+      },
+      "bShouldRotateToCameraForward": false,
+      "bShouldRotateToTarget": true,
+      "AnimationEquipmentRequirements": "EAbilityAnimationEquipmentRequirements::HideAll",
+      "ModuleName": "PlayMontage",
+      "Triggers": {
+        "bHasStateTrigger": true
+      }
+    }
+  },
+  {
+    "Type": "AbilityModule_RefillPrayerPoints",
+    "Name": "AbilityModule_RefillPrayerPoints_0",
+    "Outer": {
+      "ObjectName": "ModularAbilityData'DA_PrayerAltar_RestorePrayerPoints'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.4"
+    },
+    "Class": "UScriptClass'AbilityModule_RefillPrayerPoints'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "ModuleName": "RefillPrayerPoints",
+      "Triggers": {
+        "bHasStateTrigger": true,
+        "StateTrigger": "EModularAbilityStateTrigger::Activated"
+      }
+    }
+  },
+  {
+    "Type": "ModularAbilityData",
+    "Name": "DA_PrayerAltar_RestorePrayerPoints",
+    "Class": "UScriptClass'ModularAbilityData'",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Modules": {
+        "Modules": [
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_PlayMontage'DA_PrayerAltar_RestorePrayerPoints:SpellModule_PlayMontage_0'",
+              "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.2"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_Activate'DA_PrayerAltar_RestorePrayerPoints:SpellModule_Cast_0'",
+              "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.0"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_RefillPrayerPoints'DA_PrayerAltar_RestorePrayerPoints:AbilityModule_RefillPrayerPoints_0'",
+              "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.3"
+            }
+          },
+          {
+            "Module": {
+              "ObjectName": "AbilityModule_ExpireAfterDuration'DA_PrayerAltar_RestorePrayerPoints:SpellModule_ExpireAfterDuration_0'",
+              "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Character/Player/Spells/DA_PrayerAltar_RestorePrayerPoints.1"
+            }
+          }
+        ]
+      },
+      "PersistenceID": "BgCNMEfFfhdQYcGZALiOZw",
+      "InternalName": "interaction_prayeraltar_restoreprayerpoints"
+    }
+  }
+]

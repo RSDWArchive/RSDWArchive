@@ -1,0 +1,146 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "GE_Prayer_Vigor_C",
+    "Class": "UScriptClass'BlueprintGeneratedClass'",
+    "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "SuperStruct": {
+      "ObjectName": "Class'PrayerGameplayEffectData'",
+      "ObjectPath": "/Script/Dominion"
+    },
+    "ClassFlags": "CLASS_EditInlineNew | CLASS_CompiledFromBlueprint | CLASS_DefaultToInstanced | CLASS_HasInstancedReference",
+    "ClassWithin": {
+      "ObjectName": "Class'Object'",
+      "ObjectPath": "/Script/CoreUObject"
+    },
+    "ClassConfigName": "Engine",
+    "bCooked": true,
+    "ClassDefaultObject": {
+      "ObjectName": "GE_Prayer_Vigor_C'Default__GE_Prayer_Vigor_C'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.2"
+    },
+    "EditorTags": {
+      "BlueprintType": "BPTYPE_Normal"
+    }
+  },
+  {
+    "Type": "GE_ModifyStaminaRegenDelay_C",
+    "Name": "GE_ModifyStaminaRegenDelay_C_0",
+    "Outer": {
+      "ObjectName": "GE_Prayer_Vigor_C'Default__GE_Prayer_Vigor_C'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.2"
+    },
+    "Class": "BlueprintGeneratedClass'RSDragonwilds/Content/Gameplay/GameplayEffects/Effects/GE_ModifyStaminaRegenDelay.GE_ModifyStaminaRegenDelay_C'",
+    "Template": {
+      "ObjectName": "GE_ModifyStaminaRegenDelay_C'Default__GE_ModifyStaminaRegenDelay_C'",
+      "ObjectPath": "RSDragonwilds/Content/Gameplay/GameplayEffects/Effects/GE_ModifyStaminaRegenDelay.1"
+    },
+    "Flags": "RF_Public | RF_Transactional | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "Data": {
+        "AmountToModify": {
+          "Value": 0.0
+        },
+        "bAmountHasMinClamp": true,
+        "ModifierOperation": "EAttributeModifierOperation::Override"
+      }
+    }
+  },
+  {
+    "Type": "GE_Prayer_Vigor_C",
+    "Name": "Default__GE_Prayer_Vigor_C",
+    "Class": "BlueprintGeneratedClass'RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.GE_Prayer_Vigor_C'",
+    "Flags": "RF_Public | RF_Transactional | RF_ClassDefaultObject | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted",
+    "Properties": {
+      "AttachPointName": "head",
+      "VFX": {
+        "ObjectName": "NiagaraSystem'NS_VFX_PrayerActive'",
+        "ObjectPath": "RSDragonwilds/Content/Art/VFX/Library/Character/StatusEffect/Prayer/NS_VFX_PrayerActive.49"
+      },
+      "OneShotVFX": {
+        "ObjectName": "NiagaraSystem'NS_VFX_PrayerActivate_Boosted'",
+        "ObjectPath": "RSDragonwilds/Content/Art/VFX/Library/Character/StatusEffect/Prayer/NS_VFX_PrayerActivate_Boosted.108"
+      },
+      "DevName": "ge_prayer_vigor",
+      "Data": {
+        "DurationType": "EDominionGameplayEffectDurationType::Duration",
+        "Duration": 12.0
+      },
+      "ChildGEsGroups": [
+        {
+          "bActivateImmediately": true,
+          "ActivationMinValue": {
+            "Source": "EAttributeOrFloatSource::Manual",
+            "Attribute": null,
+            "DeveloperSettingLookupName": "None",
+            "DataTableRowHandle": {
+              "DataTable": null,
+              "RowName": "None"
+            },
+            "Value": 0.0
+          },
+          "bHasActivationMaxValue": false,
+          "ActivationMaxValue": {
+            "Source": "EAttributeOrFloatSource::Manual",
+            "Attribute": null,
+            "DeveloperSettingLookupName": "None",
+            "DataTableRowHandle": {
+              "DataTable": null,
+              "RowName": "None"
+            },
+            "Value": 0.0
+          },
+          "bHasDifferentDeactivationValue": false,
+          "DeactivationValue": {
+            "Source": "EAttributeOrFloatSource::Manual",
+            "Attribute": null,
+            "DeveloperSettingLookupName": "None",
+            "DataTableRowHandle": {
+              "DataTable": null,
+              "RowName": "None"
+            },
+            "Value": 0.0
+          },
+          "ChildGEs": [
+            {
+              "Effect": {
+                "ObjectName": "GE_Prayer_Vigor_RefillSpecialCharge_C'Default__GE_Prayer_Vigor_C:GE_Prayer_Vigor_RefillSpecialCharge_C_0'",
+                "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.3"
+              }
+            },
+            {
+              "Effect": {
+                "ObjectName": "GE_Prayer_Vigor_SpeedUpSpecialChargeRegen_C'Default__GE_Prayer_Vigor_C:GE_Prayer_SpeedUpSpecialChargeRegen_C_0'",
+                "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.4"
+              }
+            },
+            {
+              "Effect": {
+                "ObjectName": "GE_ModifyStaminaRegenDelay_C'Default__GE_Prayer_Vigor_C:GE_ModifyStaminaRegenDelay_C_0'",
+                "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Type": "GE_Prayer_Vigor_RefillSpecialCharge_C",
+    "Name": "GE_Prayer_Vigor_RefillSpecialCharge_C_0",
+    "Outer": {
+      "ObjectName": "GE_Prayer_Vigor_C'Default__GE_Prayer_Vigor_C'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.2"
+    },
+    "Flags": "RF_Public | RF_Transactional | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted"
+  },
+  {
+    "Type": "GE_Prayer_Vigor_SpeedUpSpecialChargeRegen_C",
+    "Name": "GE_Prayer_SpeedUpSpecialChargeRegen_C_0",
+    "Outer": {
+      "ObjectName": "GE_Prayer_Vigor_C'Default__GE_Prayer_Vigor_C'",
+      "ObjectPath": "RSDragonwilds/Plugins/GameFeatures/Prayer/Content/Gameplay/Prayer/Prayers/Vigor/GE_Prayer_Vigor.2"
+    },
+    "Flags": "RF_Public | RF_Transactional | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted"
+  }
+]
