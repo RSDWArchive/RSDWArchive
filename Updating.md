@@ -3,7 +3,7 @@
 New archive folders are generated locally with:
 
 ```powershell
-python .\tools\UpdateArchiveData.py
+python .\tools\UpdateArchiveData.py <arguments>
 ```
 
 The pipeline detects the installed game root, reads the full UE4SS
@@ -17,6 +17,45 @@ local Git commit batch plan, and writes `<version>\PipelineRun.json`.
 
 Use the full detected game version as the dataset folder, for example
 `0.11.2.2`.
+
+## Prerequisites
+
+- Install [git](https://git-scm.com/install/windows)
+- Install [python 3](https://www.python.org/downloads/windows/)
+- Install [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+- Git clone [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
+- Install [UE4SS](https://github.com/MichaelRyan2319/RSDragonwilds-UE4SS)
+  - Enable it by editing `RSDragonwilds/Binaries/Win64/ue4ss/UE4SS-settings.ini`:
+    ```
+    ConsoleEnabled = 1
+    GuiConsoleEnabled = 1
+    ```
+  - Enable keybinds in `RSDragonwilds/Binaries/Win64/ue4ss/Mods/mods.txt`:
+    ```
+    Keybinds : 1
+    ```
+  - Confirm dump works:
+    - Launch the game and press the default keybind (`Ctrl + Numpad 9`, configurable in `RSDragonwilds/Binaries/Win64/ue4ss/Mods/Keybinds/Scripts/main.lua`) to open the console
+    - Select the `Dumpers` tab
+    - Click `Generate UHT Compatible Headers` (saved in `RSDragonwilds/Binaries/Win64/ue4ss/UHTHeaderDump`)
+    - Click `Generate .usmap file` (saved in `RSDragonwilds/Binaries/Win64/ue4ss/RSDragonwilds-BUILD_INFO.usmap`)
+- Install [retoc](https://github.com/trumank/retoc/releases) so that `retoc.exe` is in your PATH
+
+## Example command
+
+The defaults are set up for use on the original author's machine, but are fully configurable. An example run could look like this:
+
+```powershell
+python tools\UpdateArchiveData.py ^
+  --game-root "C:\Program Files (x86)\Steam\steamapps\common\RSDragonwilds\RSDragonwilds" ^
+  --retoc-base "C:\Tools\retoc\RSDragonwilds" ^
+  --cue4parse-root "C:\Tools\CUE4Parse" ^
+  --extract-mode json-only ^
+  --resource-profile max --extract-workers max --skip-website ^
+  --dry-run
+```
+
+After confirming the dry run works as intended, remove `--dry-run` from the command and run for real.
 
 ## Full Pipeline
 
