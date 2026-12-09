@@ -41,6 +41,22 @@ Use the full detected game version as the dataset folder, for example
     - Click `Generate .usmap file` (saved in `RSDragonwilds/Binaries/Win64/ue4ss/RSDragonwilds-BUILD_INFO.usmap`)
 - Install [retoc](https://github.com/trumank/retoc/releases) so that `retoc.exe` is in your PATH
 
+## Example command
+
+The defaults are set up for use on the original author's machine, but are fully configurable. An example run could look like this:
+
+```powershell
+python tools\UpdateArchiveData.py ^
+  --game-root "C:\Program Files (x86)\Steam\steamapps\common\RSDragonwilds\RSDragonwilds" ^
+  --retoc-base "C:\Tools\retoc\RSDragonwilds" ^
+  --cue4parse-root "C:\Tools\CUE4Parse" ^
+  --extract-mode json-only ^
+  --resource-profile max --extract-workers max --skip-website ^
+  --dry-run
+```
+
+After confirming the dry run works as intended, remove `--dry-run` from the command and run for real.
+
 ## Full Pipeline
 
 Run the update without automatic Git commits:
